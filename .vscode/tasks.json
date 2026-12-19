@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start MindCare AI",
+      "type": "shell",
+      "command": "${workspaceFolder}\\AOOP\\Start-MindCare.bat",
+      "options": {
+        "cwd": "${workspaceFolder}\\AOOP"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

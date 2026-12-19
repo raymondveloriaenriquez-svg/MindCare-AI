@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindCare AI | Mental Wellness</title>
+  <script>
+    const mindCareOrigin = 'http://127.0.0.1:3000';
+    const isFilePreview = window.location.protocol === 'file:';
+    const isLocalhostAlias = window.location.origin === 'http://localhost:3000';
+    const isLocalPreview = isFilePreview || isLocalhostAlias;
+    if (isLocalPreview) window.location.replace(`${mindCareOrigin}/`);
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen" hidden></section>
+
+  <div class="app-container" id="app-container" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title"><span>🌿</span> MindCare AI</div>
+        <p class="brand-subtitle">Your Mental Wellness Companion</p>
+      </div>
+
+      <nav class="nav-menu" id="nav-menu">
+        <button class="nav-item active" data-view="dashboard" aria-label="Dashboard"><i class="bi bi-house-door-fill" aria-hidden="true"></i><span class="nav-label">Dashboard</span></button>
+        <button class="nav-item" data-view="chat" aria-label="AI Support Chat"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i><span class="nav-label">AI Support Chat</span></button>
+        <button class="nav-item" data-view="mood" aria-label="Mood Tracker"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i><span class="nav-label">Mood Tracker</span></button>
+        <button class="nav-item" data-view="awareness" aria-label="Awareness"><i class="bi bi-book-half" aria-hidden="true"></i><span class="nav-label">Awareness</span></button>
+        <button class="nav-item" data-view="selfcare" aria-label="Self-Care"><i class="bi bi-flower1" aria-hidden="true"></i><span class="nav-label">Self-Care</span></button>
+        <button class="nav-item" data-view="journal" aria-label="My Journal"><i class="bi bi-journal-text" aria-hidden="true"></i><span class="nav-label">My Journal</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Take care of your mind.</p>
+        <p>You matter. You are important. 💚</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="top-header">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">Welcome to your mental wellness space.</p>
+        </div>
+        <div class="header-account">
+          <span id="account-label"></span>
+          <button type="button" class="btn-secondary" id="admin-button" hidden>Admin panel</button>
+          <button type="button" class="btn-secondary" id="logout-button">Sign out</button>
+          <div class="profile-badge" title="Your Safe Space">🌸</div>
+        </div>
+      </header>
+
+      <!-- Dynamic Views Container -->
+      <section id="view-container"></section>
+    </main>
+  </div>
+
+  <!-- Feature Scripts -->
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/mood.js"></script>
+  <script src="js/awareness.js"></script>
+  <script src="js/selfcare.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>
